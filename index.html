@@ -261,17 +261,6 @@
                                class="w-full custom-input px-4 py-3 rounded-xl text-sm text-[#3D2214] placeholder-amber-900/40">
                     </div>
 
-                    <!-- Input 2: Nome do seu acompanhante -->
-                    <div>
-                        <label for="nomeAcompanhante" class="block text-sm font-bold text-[#3D2214] mb-1.5">
-                            <i class="fa-solid fa-user-group text-[#8C5A3C] mr-1"></i> Nome do seu acompanhante
-                        </label>
-                        <input type="text" id="nomeAcompanhante" name="nomeAcompanhante" 
-                               placeholder="Caso vá acompanhado(a), digite o nome aqui" 
-                               class="w-full custom-input px-4 py-3 rounded-xl text-sm text-[#3D2214] placeholder-amber-900/40">
-                        <span class="text-[11px] text-[#8C5A3C] mt-1 block">Opcional. Deixe em branco se for sozinho(a).</span>
-                    </div>
-
                     <!-- Presence Option -->
                     <div>
                         <label class="block text-sm font-bold text-[#3D2214] mb-1.5">
@@ -328,7 +317,6 @@
             const responseMsg = document.getElementById("responseMessage");
 
             const seuNome = document.getElementById("seuNome").value.trim();
-            const nomeAcompanhante = document.getElementById("nomeAcompanhante").value.trim();
             const status = document.querySelector('input[name="status"]:checked').value;
 
             if (!seuNome) {
@@ -342,7 +330,6 @@
 
             const payload = {
                 seuNome: seuNome,
-                nomeAcompanhante: nomeAcompanhante || "Nenhum / Sozinho(a)",
                 status: status,
                 dataEnvio: new Date().toLocaleString("pt-BR"),
                 sheetId: SHEET_ID
